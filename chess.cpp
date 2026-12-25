@@ -1,4 +1,4 @@
-#include "chess.h"
+ï»¿#include "chess.h"
 #include "util.h"
 #include "piece.h"
 
@@ -14,13 +14,13 @@ void titleDraw() {
 int menuDraw() {
 	int x = 22, y = 12;
 	gotoxy(x - 2, y);
-	printf("> °ÔÀÓ ½ÃÀÛ");
+	printf("> ê²Œì„ ì‹œì‘");
 	gotoxy(x, y + 1);
-	printf("°ÔÀÓ ¹æ¹ı");
+	printf("ê²Œì„ ë°©ë²•");
 	gotoxy(x, y + 2);
-	printf("±âº¸ º¹±â");
+	printf("ê¸°ë³´ ë³µê¸°");
 	gotoxy(x, y + 3);
-	printf("  Á¾·á   ");
+	printf("  ì¢…ë£Œ   ");
 	while (1) {
 		int n = keyControl();
 		switch (n) {
@@ -98,16 +98,16 @@ void infoDraw() {
 	while (true) {
 		system("cls");
 		printf("\n");
-		printf("		     [ Á¶ÀÛ¹ı ]\n\n");
-		printf("		 ÀÌµ¿ : ¹æÇâ Å°º¸µå\n");
-		printf("		 ¼±ÅÃ : ½ºÆäÀÌ½º¹Ù\n\n\n\n");
-		printf("		    [ ±âº¸ º¹±â ]\n\n");
-		printf("            ¡æ ¹æÇâÅ° : ´Ü°èÀû º¹±â\n");
-		printf("           ½ºÆäÀÌ½º¹Ù : ÇØ´ç »óÈ²¿¡¼­ ¸®ÇÃ·¹ÀÌ\n\n\n\n\n");
+		printf("		     [ ì¡°ì‘ë²• ]\n\n");
+		printf("		 ì´ë™ : ë°©í–¥ í‚¤ë³´ë“œ\n");
+		printf("		 ì„ íƒ : ìŠ¤í˜ì´ìŠ¤ë°”\n\n\n\n");
+		printf("		    [ ê¸°ë³´ ë³µê¸° ]\n\n");
+		printf("            â†’ ë°©í–¥í‚¤ : ë‹¨ê³„ì  ë³µê¸°\n");
+		printf("           ìŠ¤í˜ì´ìŠ¤ë°” : í•´ë‹¹ ìƒí™©ì—ì„œ ë¦¬í”Œë ˆì´\n\n\n\n\n");
 		setColor(blue, black);
-		printf("	    <°³¹ßÀÚ : ±è½Å¿µ, ¿°½ÂÈ£, ÃÖ´ëÇö>\n\n\n");
+		printf("	    <ê°œë°œì : ê¹€ì‹ ì˜, ì—¼ìŠ¹í˜¸, ìµœëŒ€í˜„>\n\n\n");
 		setColor(white, black);
-		printf("¸ŞÀÎÈ­¸é : ½ºÆäÀÌ½º¹Ù                     [Æ¯¼ö±ÔÄ¢] ¡æ ");
+		printf("ë©”ì¸í™”ë©´ : ìŠ¤í˜ì´ìŠ¤ë°”                     [íŠ¹ìˆ˜ê·œì¹™] â†’ ");
 
 		while (1) {
 			keyCode = keyControl();
@@ -117,18 +117,18 @@ void infoDraw() {
 			else if (keyCode == RIGHT) {
 				system("cls");
 				printf("\n");
-				printf("		     [ Æ¯¼ö±ÔÄ¢ ]\n\n");
-				printf("                      **¾ÓÆÄ»ó**\n");
-				printf("   »ó´ë ÆùÀÌ µÎ Ä­ ÀÌµ¿ÇÑ °æ¿ì ¾Æ±ºÀÇ ÆùÀÌ\n");
-				printf("   »ó´ë Æù µÚ·Î ¿òÁ÷ÀÌ¸ç ÇØ´ç ÆùÀ» ÀâÀ» ¼ö ÀÖ½À´Ï´Ù\n\n");
-				printf("                      **Ä³½½¸µ**\n");
-				printf("   Å·°ú Æ¯Á¤ ·èÀÌ ÇÑ ¹øµµ ¿òÁ÷ÀÌÁö ¾ÊÀ¸¸é¼­ µÎ ±â¹°»çÀÌ\n");
-				printf("   ´Ù¸¥ ±â¹°ÀÌ Á¸ÀçÇÏÁö ¾ÊÀ» °æ¿ì, Å·Àº Æ¯¼öÇÑ ¿òÁ÷ÀÓÀÌ °¡´ÉÇÕ´Ï´Ù\n\n");
-				printf("                      **ÇÁ·Î¸ğ¼Ç**\n");
-				printf("   ÆùÀÌ Ã¼½ºÆÇ ³¡±îÁö ÀÌµ¿ÇÏ¸é Å·À» Á¦¿ÜÇÑ ±â¹°µé Áß\n");
-				printf("   ÇÏ³ª·Î º¯°æÇÒ ¼ö ÀÖ½À´Ï´Ù\n");
-				printf("   (¹æÇâÅ°¿Í ½ºÆäÀÌ½º¹Ù¸¦ ÅëÇØ ÁöÁ¤ °¡´É)\n\n\n");
-				printf("¡ç[Á¶ÀÛ¹ı]                      ¸ŞÀÎÈ­¸é : ½ºÆäÀÌ½º¹Ù ");
+				printf("		     [ íŠ¹ìˆ˜ê·œì¹™ ]\n\n");
+				printf("                      **ì•™íŒŒìƒ**\n");
+				printf("   ìƒëŒ€ í°ì´ ë‘ ì¹¸ ì´ë™í•œ ê²½ìš° ì•„êµ°ì˜ í°ì´\n");
+				printf("   ìƒëŒ€ í° ë’¤ë¡œ ì›€ì§ì´ë©° í•´ë‹¹ í°ì„ ì¡ì„ ìˆ˜ ìˆìŠµë‹ˆë‹¤\n\n");
+				printf("                      **ìºìŠ¬ë§**\n");
+				printf("   í‚¹ê³¼ íŠ¹ì • ë£©ì´ í•œ ë²ˆë„ ì›€ì§ì´ì§€ ì•Šìœ¼ë©´ì„œ ë‘ ê¸°ë¬¼ì‚¬ì´\n");
+				printf("   ë‹¤ë¥¸ ê¸°ë¬¼ì´ ì¡´ì¬í•˜ì§€ ì•Šì„ ê²½ìš°, í‚¹ì€ íŠ¹ìˆ˜í•œ ì›€ì§ì„ì´ ê°€ëŠ¥í•©ë‹ˆë‹¤\n\n");
+				printf("                      **í”„ë¡œëª¨ì…˜**\n");
+				printf("   í°ì´ ì²´ìŠ¤íŒ ëê¹Œì§€ ì´ë™í•˜ë©´ í‚¹ì„ ì œì™¸í•œ ê¸°ë¬¼ë“¤ ì¤‘\n");
+				printf("   í•˜ë‚˜ë¡œ ë³€ê²½í•  ìˆ˜ ìˆìŠµë‹ˆë‹¤\n");
+				printf("   (ë°©í–¥í‚¤ì™€ ìŠ¤í˜ì´ìŠ¤ë°”ë¥¼ í†µí•´ ì§€ì • ê°€ëŠ¥)\n\n\n");
+				printf("â†[ì¡°ì‘ë²•]                      ë©”ì¸í™”ë©´ : ìŠ¤í˜ì´ìŠ¤ë°” ");
 
 				keyCode = keyControl();
 				if (keyCode == SUBMIT) return;
@@ -154,7 +154,7 @@ void boardDraw(Piece** board)
 			else forground = black;
 
 			setColor(forground, background);
-			printf("%c", board[i][j].name); //Ãâ·Â
+			printf("%c", board[i][j].name); //ì¶œë ¥
 		}
 		printf("\n");
 	}
@@ -189,20 +189,20 @@ int startGame(char (*Gibo)[7], int* get_whatturn)
 
 	system("cls");
 	int turn = -1, key;
-	int whatturn = 0;						//¸î¹øÂ° ÅÏÀÎÁö
+	int whatturn = 0;						//ëª‡ë²ˆì§¸ í„´ì¸ì§€
 	int x = 0, y = 0;
 
-	Piece** board; //board ¼±¾ğ
+	Piece** board; //board ì„ ì–¸
 	Piece* catchPiece;
-	board = pieceInit(); //board ÃÊ±âÈ­
-	boardDraw(board); //board Ãâ·Â
+	board = pieceInit(); //board ì´ˆê¸°í™”
+	boardDraw(board); //board ì¶œë ¥
 
 	gotoxy(18, 1);
-	printf("**±âº¸**");
+	printf("**ê¸°ë³´**");
 
 	switchTurn(&x, &y, &turn);
 
-	userPos(&x, &y, board, -1, white); //ÃÊ±â userpos(0,0)
+	userPos(&x, &y, board, -1, white); //ì´ˆê¸° userpos(0,0)
 
 	while (1)
 	{
@@ -226,7 +226,7 @@ int startGame(char (*Gibo)[7], int* get_whatturn)
 			    userPos(&x, &y, board, RIGHT, white); break;
 		case SUBMIT:
 			catchPiece = &board[y][x];
-			if (turn == catchPiece->exist) //player¿¡ ¸Â´Â »ö»óÀÇ ±â¹° ¼±ÅÃ
+			if (turn == catchPiece->exist) //playerì— ë§ëŠ” ìƒ‰ìƒì˜ ê¸°ë¬¼ ì„ íƒ
 			{
 				switch (catchPiece->name)
 				{
@@ -252,9 +252,9 @@ int startGame(char (*Gibo)[7], int* get_whatturn)
 				setColor(white, black);
 				break;
 			}
-			else continue;				//player¿¡ ¸Â´Â »ö»óÀÇ ±â¹° ¼±ÅÃ ¸øÇÒ°æ¿ì ´Ù½Ã Ã³À½À¸·Î µ¹¾Æ°¡±â
+			else continue;				//playerì— ë§ëŠ” ìƒ‰ìƒì˜ ê¸°ë¬¼ ì„ íƒ ëª»í• ê²½ìš° ë‹¤ì‹œ ì²˜ìŒìœ¼ë¡œ ëŒì•„ê°€ê¸°
 		}
-		if (success != 1)			//±â¹° ¿òÁ÷ÀÓ ±¸Çö¿¡ ¼º°øÇÏÁö ¸øÇÒ°æ¿ì ´Ù½Ã Ã³À½À¸·Î µ¹¾Æ°¡±â
+		if (success != 1)			//ê¸°ë¬¼ ì›€ì§ì„ êµ¬í˜„ì— ì„±ê³µí•˜ì§€ ëª»í• ê²½ìš° ë‹¤ì‹œ ì²˜ìŒìœ¼ë¡œ ëŒì•„ê°€ê¸°
 			continue;
 
 		en_passant_reset(board, turn);
@@ -269,7 +269,7 @@ int startGame(char (*Gibo)[7], int* get_whatturn)
 			*get_whatturn = whatturn;
 			return -1;
 		}
-		switchTurn(&x, &y, &turn); //turn ÀüÈ¯
+		switchTurn(&x, &y, &turn); //turn ì „í™˜
 		++whatturn;
 		setColor(white, black);
 	}
@@ -294,7 +294,7 @@ void switchTurn(int* x, int* y, int* turn)
 		printf("Turn : White");
 	else 
 		printf("Turn : Black");
-	gotoxy(*x, *y); //À§Ä¡ º¹±¸
+	gotoxy(*x, *y); //ìœ„ì¹˜ ë³µêµ¬
 }
 
 void promotion(Piece** board, Piece catchPiece2, char (*Gibo)[7], int whatturn)

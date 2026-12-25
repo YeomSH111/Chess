@@ -1,8 +1,8 @@
-#include "piece.h"
+ï»¿#include "piece.h"
 
 Piece** pieceInit()
 {
-	//µ¿ÀûÇÒ´çÀ¸·Î º¯°æ
+	//ë™ì í• ë‹¹ìœ¼ë¡œ ë³€ê²½
 	Piece **pieces = (Piece**)malloc(sizeof(Piece*)*8);
 	for (int i = 0; i < 8; i++)
 		pieces[i] = (Piece*)malloc(sizeof(Piece) * 8);
@@ -18,10 +18,10 @@ Piece** pieceInit()
 
 	//Rook
 	piece.name = 'R'; 
-	piece.exist = -1; //Èæ
+	piece.exist = -1; //í‘
 	piece.castling = 1;
 	pieces[0][0] = piece; pieces[0][7] = piece;
-	piece.exist = 1; //¹é
+	piece.exist = 1; //ë°±
 	pieces[7][0] = piece; pieces[7][7] = piece;
 
 	//Knight
@@ -79,9 +79,9 @@ void SetPieceColor(Piece piece)
 {
 	int x = piece.pos[0], y = piece.pos[1];
 	int forground;
-	if (piece.exist == 1) //¹é
+	if (piece.exist == 1) //ë°±
 		forground = white;
-	else //if (piece.exist == -1) //Èæ
+	else //if (piece.exist == -1) //í‘
 		forground = black;
 	if((x+y)%2 == 0)
 		setColor(forground, green);
@@ -99,7 +99,7 @@ void en_passant_reset(Piece** board, int turn)
 	}
 }
 
-/* boardÀÇ (x, y)ÁÂÇ¥ ÀÔ·Â½Ã ÇØ´ç À§Ä¡ÀÇ ¹è°æ °í·ÁÇÏ¿© name Ãâ·Â*/
+/* boardì˜ (x, y)ì¢Œí‘œ ì…ë ¥ì‹œ í•´ë‹¹ ìœ„ì¹˜ì˜ ë°°ê²½ ê³ ë ¤í•˜ì—¬ name ì¶œë ¥*/
 void pieceDraw(Piece** board, int x, int y) {
 	gotoxy(x, y);
 	int forground, background;
@@ -112,7 +112,7 @@ void pieceDraw(Piece** board, int x, int y) {
 	else forground = black;
 
 	setColor(forground, background);
-	printf("%c", board[y][x].name); //Ãâ·Â
+	printf("%c", board[y][x].name); //ì¶œë ¥
 
 	setColor(white, black);
 }
@@ -126,7 +126,7 @@ void printPosition(int x, int y)
 
 
 
-int Rook_move(Piece** board, Piece* catchPiece, int turn, char name, int* win, int whatturn, char (*Gibo)[7])						// ¿òÁ÷ÀÓ ¼º°øÇß´Ù¸é return 1;		¿òÁ÷ÀÓ ½ÇÆĞÇß´Ù¸é return 0;
+int Rook_move(Piece** board, Piece* catchPiece, int turn, char name, int* win, int whatturn, char (*Gibo)[7])						// ì›€ì§ì„ ì„±ê³µí–ˆë‹¤ë©´ return 1;		ì›€ì§ì„ ì‹¤íŒ¨í–ˆë‹¤ë©´ return 0;
 {
 	gotoxy(0, 8); setColor(white, black);
 	printf("From : %d,%d\n", catchPiece->pos[0], catchPiece->pos[1]); printf("To : ");
@@ -149,9 +149,9 @@ int Rook_move(Piece** board, Piece* catchPiece, int turn, char name, int* win, i
 		case SUBMIT:
 			Piece catchPiece2 = board[y][x];
 			int whatname = catchPiece2.name;
-			if ((y == catchPiece->pos[0]) && (x == catchPiece->pos[1]))				// Á¦ÀÚ¸®¸¦ ¼±ÅÃÇß´Ù¸é
-				return 0;												// ¿òÁ÷ÀÌÁö ¾Ê°Ú´Ù´Â ÀÇ¹Ì·Î ¹Ş¾ÆµéÀÌ°í, 0 ¸®ÅÏ.(= ¿òÁ÷ÀÓ ±¸Çö ½ÇÆĞÇß´Ù)
-			else if (((y == catchPiece->pos[0]) || (x == catchPiece->pos[1])) && (catchPiece2.exist != turn))	//¼±ÅÃÇÑ °÷ÀÌ ¼¼·ÎÁÙ, °¡·ÎÁÙ »ó¿¡ Á¸ÀçÇÏ°í °°ÀºÁ¾·ùÀÇ ¸»ÀÌ ¾Æ´Ò °æ¿ì
+			if ((y == catchPiece->pos[0]) && (x == catchPiece->pos[1]))				// ì œìë¦¬ë¥¼ ì„ íƒí–ˆë‹¤ë©´
+				return 0;												// ì›€ì§ì´ì§€ ì•Šê² ë‹¤ëŠ” ì˜ë¯¸ë¡œ ë°›ì•„ë“¤ì´ê³ , 0 ë¦¬í„´.(= ì›€ì§ì„ êµ¬í˜„ ì‹¤íŒ¨í–ˆë‹¤)
+			else if (((y == catchPiece->pos[0]) || (x == catchPiece->pos[1])) && (catchPiece2.exist != turn))	//ì„ íƒí•œ ê³³ì´ ì„¸ë¡œì¤„, ê°€ë¡œì¤„ ìƒì— ì¡´ì¬í•˜ê³  ê°™ì€ì¢…ë¥˜ì˜ ë§ì´ ì•„ë‹ ê²½ìš°
 			{
 				int success = 0;
 
@@ -172,7 +172,7 @@ int Rook_move(Piece** board, Piece* catchPiece, int turn, char name, int* win, i
 void recurse_Rook(Piece** board, Piece catchPiece, Piece* searching_Piece, Piece catchPiece_2, int* p_success, char name, int whatturn, char (*Gibo)[7])
 {
 
-	if (catchPiece.pos[0] > searching_Piece->pos[0])	// Ã³À½ À§Ä¡ y°ªÀÌ ´õ Å¬¶§
+	if (catchPiece.pos[0] > searching_Piece->pos[0])	// ì²˜ìŒ ìœ„ì¹˜ yê°’ì´ ë” í´ë•Œ
 	{
 
 		if ((searching_Piece->exist != 0))
@@ -185,7 +185,7 @@ void recurse_Rook(Piece** board, Piece catchPiece, Piece* searching_Piece, Piece
 			recurse_Rook(board, catchPiece, &board[(searching_Piece->pos[0]) + 1][(searching_Piece->pos[1])], catchPiece_2, p_success, name, whatturn, Gibo); 
 
 	}
-	else if (catchPiece.pos[0] < searching_Piece->pos[0])	// Ã³À½ À§Ä¡ y°ªÀÌ ´õ ÀÛÀ»¶§
+	else if (catchPiece.pos[0] < searching_Piece->pos[0])	// ì²˜ìŒ ìœ„ì¹˜ yê°’ì´ ë” ì‘ì„ë•Œ
 	{
 		if (searching_Piece->exist != 0)
 		{
@@ -196,7 +196,7 @@ void recurse_Rook(Piece** board, Piece catchPiece, Piece* searching_Piece, Piece
 		else 
 			recurse_Rook(board, catchPiece, &board[(searching_Piece->pos[0]) - 1][(searching_Piece->pos[1])], catchPiece_2, p_success, name, whatturn, Gibo); 
 	}
-	else if (catchPiece.pos[1] > searching_Piece->pos[1])	// Ã³À½ À§Ä¡ x°ªÀÌ ´õ Å¬¶§
+	else if (catchPiece.pos[1] > searching_Piece->pos[1])	// ì²˜ìŒ ìœ„ì¹˜ xê°’ì´ ë” í´ë•Œ
 	{
 		if (searching_Piece->exist != 0)
 		{
@@ -207,7 +207,7 @@ void recurse_Rook(Piece** board, Piece catchPiece, Piece* searching_Piece, Piece
 		else 
 			recurse_Rook(board, catchPiece, &board[(searching_Piece->pos[0])][(searching_Piece->pos[1] + 1)], catchPiece_2, p_success, name, whatturn, Gibo); 
 	}
-	else if (catchPiece.pos[1] < searching_Piece->pos[1])	// Ã³À½ À§Ä¡ x°ªÀÌ ´õ ÀÛÀ»¶§
+	else if (catchPiece.pos[1] < searching_Piece->pos[1])	// ì²˜ìŒ ìœ„ì¹˜ xê°’ì´ ë” ì‘ì„ë•Œ
 	{
 		if (searching_Piece->exist != 0)
 		{
@@ -225,18 +225,18 @@ void recurse_Rook(Piece** board, Piece catchPiece, Piece* searching_Piece, Piece
 		int x2 = catchPiece.pos[1];
 		int y2 = catchPiece.pos[0];
 
-		board[y][x] = { name, {y,x}, catchPiece.exist, 0 };		// Ã³À½ À§Ä¡ ±¸Á¶Ã¼¸¦ ÀÌµ¿ÇÒ À§Ä¡¿¡ ´ëÀÔ.
+		board[y][x] = { name, {y,x}, catchPiece.exist, 0 };		// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ë¥¼ ì´ë™í•  ìœ„ì¹˜ì— ëŒ€ì….
 		//gotoxy(x, y);
 		//printf("%c", catchPiece.name);
 
-		board[y2][x2] = { '-', {y2, x2}, 0 };		// Ã³À½ À§Ä¡ ±¸Á¶Ã¼ °ªµéÀ» ÀüºÎ ÃÊ±âÈ­.
+		board[y2][x2] = { '-', {y2, x2}, 0 };		// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ ê°’ë“¤ì„ ì „ë¶€ ì´ˆê¸°í™”.
 		//gotoxy(x2, y2);
 		//printf("%c", board[y2][x2].name);
 
 		pieceDraw(board, x, y);
 		pieceDraw(board, x2, y2);
 
-		*p_success = 1;		                       // success °ªÀ» 1·Î ¹Ù²Ù±â(= ¼º°ø)
+		*p_success = 1;		                       // success ê°’ì„ 1ë¡œ ë°”ê¾¸ê¸°(= ì„±ê³µ)
 
 		printGibofor_txtf(Gibo, whatturn, 'A', catchPiece.name, x2, y2, x, y, ' ');
 		printGibofor_console(whatturn, catchPiece.name, x2, y2, x, y, ' ');
@@ -246,7 +246,7 @@ void recurse_Rook(Piece** board, Piece catchPiece, Piece* searching_Piece, Piece
 
 
 
-int Bishop_move(Piece** board, Piece* catchPiece, int turn, char name, int* win, int whatturn, char (*Gibo)[7])	// ¿òÁ÷ÀÓ ¼º°øÇß´Ù¸é return 1;		¿òÁ÷ÀÓ ½ÇÆĞÇß´Ù¸é return 0;
+int Bishop_move(Piece** board, Piece* catchPiece, int turn, char name, int* win, int whatturn, char (*Gibo)[7])	// ì›€ì§ì„ ì„±ê³µí–ˆë‹¤ë©´ return 1;		ì›€ì§ì„ ì‹¤íŒ¨í–ˆë‹¤ë©´ return 0;
 {
 	gotoxy(0, 8); setColor(white, black);
 	printf("From : %d,%d\n", catchPiece->pos[0], catchPiece->pos[1]); printf("To :                ");
@@ -269,12 +269,12 @@ int Bishop_move(Piece** board, Piece* catchPiece, int turn, char name, int* win,
 		case SUBMIT:
 			Piece catchPiece2 = board[y][x];
 			int whatname = catchPiece2.name;
-			if ((catchPiece->pos[0] == catchPiece2.pos[0]) && (catchPiece->pos[1] == catchPiece2.pos[1]))	// Á¦ÀÚ¸®¸¦ ¼±ÅÃÇß´Ù¸é
-				return 0;	// ¿òÁ÷ÀÌÁö ¾Ê°Ú´Ù´Â ÀÇ¹Ì·Î ¹Ş¾ÆµéÀÌ°í, 0 ¸®ÅÏ.(= ¿òÁ÷ÀÓ ±¸Çö ½ÇÆĞÇß´Ù)
+			if ((catchPiece->pos[0] == catchPiece2.pos[0]) && (catchPiece->pos[1] == catchPiece2.pos[1]))	// ì œìë¦¬ë¥¼ ì„ íƒí–ˆë‹¤ë©´
+				return 0;	// ì›€ì§ì´ì§€ ì•Šê² ë‹¤ëŠ” ì˜ë¯¸ë¡œ ë°›ì•„ë“¤ì´ê³ , 0 ë¦¬í„´.(= ì›€ì§ì„ êµ¬í˜„ ì‹¤íŒ¨í–ˆë‹¤)
 
 			else if (((((catchPiece2.pos[1] + catchPiece2.pos[0]) == (catchPiece->pos[1] + catchPiece->pos[0]))) || 
 					   ((catchPiece->pos[0] - catchPiece->pos[1]) == (catchPiece2.pos[0] - catchPiece2.pos[1]))) && (catchPiece2.exist != turn))
-				//¼±ÅÃÇÑ °÷ÀÌ ´ë°¢¼± »ó¿¡ Á¸ÀçÇÏ°í °°ÀºÁ¾·ùÀÇ ¸»ÀÌ ¾Æ´Ò °æ¿ì
+				//ì„ íƒí•œ ê³³ì´ ëŒ€ê°ì„  ìƒì— ì¡´ì¬í•˜ê³  ê°™ì€ì¢…ë¥˜ì˜ ë§ì´ ì•„ë‹ ê²½ìš°
 			{
 				int success = 0;
 				recurse_Bishop(board, *catchPiece, &catchPiece2, catchPiece2, &success, name, whatturn, Gibo);
@@ -293,7 +293,7 @@ int Bishop_move(Piece** board, Piece* catchPiece, int turn, char name, int* win,
 void recurse_Bishop(Piece** board, Piece catchPiece, Piece* searching_Piece, Piece catchPiece_2, int* p_success, char name, int whatturn, char (*Gibo)[7])
 {
 
-	if ((catchPiece.pos[0] > searching_Piece->pos[0]) && (catchPiece.pos[1] > searching_Piece->pos[1]))	// Ã³À½ À§Ä¡ y°ª > ÀÌµ¿°áÁ¤ À§Ä¡ y°ª , Ã³À½ À§Ä¡ x°ª > ÀÌµ¿°áÁ¤ À§Ä¡ x°ª
+	if ((catchPiece.pos[0] > searching_Piece->pos[0]) && (catchPiece.pos[1] > searching_Piece->pos[1]))	// ì²˜ìŒ ìœ„ì¹˜ yê°’ > ì´ë™ê²°ì • ìœ„ì¹˜ yê°’ , ì²˜ìŒ ìœ„ì¹˜ xê°’ > ì´ë™ê²°ì • ìœ„ì¹˜ xê°’
 	{
 
 		if ((searching_Piece->exist != 0))
@@ -306,7 +306,7 @@ void recurse_Bishop(Piece** board, Piece catchPiece, Piece* searching_Piece, Pie
 			recurse_Bishop(board, catchPiece, &board[(searching_Piece->pos[0]) + 1][(searching_Piece->pos[1]) + 1], catchPiece_2, p_success, name, whatturn, Gibo);
 
 	}
-	else if ((catchPiece.pos[0] > searching_Piece->pos[0]) && (catchPiece.pos[1] < searching_Piece->pos[1]))						// Ã³À½ À§Ä¡ y°ª > ÀÌµ¿°áÁ¤ À§Ä¡ y°ª , Ã³À½ À§Ä¡ x°ª < ÀÌµ¿°áÁ¤ À§Ä¡ x°ª
+	else if ((catchPiece.pos[0] > searching_Piece->pos[0]) && (catchPiece.pos[1] < searching_Piece->pos[1]))						// ì²˜ìŒ ìœ„ì¹˜ yê°’ > ì´ë™ê²°ì • ìœ„ì¹˜ yê°’ , ì²˜ìŒ ìœ„ì¹˜ xê°’ < ì´ë™ê²°ì • ìœ„ì¹˜ xê°’
 	{
 		if (searching_Piece->exist != 0)
 		{
@@ -317,7 +317,7 @@ void recurse_Bishop(Piece** board, Piece catchPiece, Piece* searching_Piece, Pie
 		else
 			recurse_Bishop(board, catchPiece, &board[(searching_Piece->pos[0]) + 1][(searching_Piece->pos[1]) - 1], catchPiece_2, p_success, name, whatturn, Gibo);
 	}
-	else if ((catchPiece.pos[0] < searching_Piece->pos[0]) && (catchPiece.pos[1] > searching_Piece->pos[1]))						// Ã³À½ À§Ä¡ y°ª < ÀÌµ¿°áÁ¤ À§Ä¡ y°ª, Ã³À½ À§Ä¡ x°ª > ÀÌµ¿°áÁ¤ À§Ä¡ x°ª
+	else if ((catchPiece.pos[0] < searching_Piece->pos[0]) && (catchPiece.pos[1] > searching_Piece->pos[1]))						// ì²˜ìŒ ìœ„ì¹˜ yê°’ < ì´ë™ê²°ì • ìœ„ì¹˜ yê°’, ì²˜ìŒ ìœ„ì¹˜ xê°’ > ì´ë™ê²°ì • ìœ„ì¹˜ xê°’
 	{
 		if (searching_Piece->exist != 0)
 		{
@@ -328,7 +328,7 @@ void recurse_Bishop(Piece** board, Piece catchPiece, Piece* searching_Piece, Pie
 		else
 			recurse_Bishop(board, catchPiece, &board[(searching_Piece->pos[0]) - 1][(searching_Piece->pos[1] + 1)], catchPiece_2, p_success, name, whatturn, Gibo);
 	}
-	else if ((catchPiece.pos[0] < searching_Piece->pos[0]) && (catchPiece.pos[1] < searching_Piece->pos[1]))						// Ã³À½ À§Ä¡ y°ª < ÀÌµ¿°áÁ¤ À§Ä¡ y°ª , Ã³À½ À§Ä¡ x°ª < ÀÌµ¿°áÁ¤ À§Ä¡ x°ª
+	else if ((catchPiece.pos[0] < searching_Piece->pos[0]) && (catchPiece.pos[1] < searching_Piece->pos[1]))						// ì²˜ìŒ ìœ„ì¹˜ yê°’ < ì´ë™ê²°ì • ìœ„ì¹˜ yê°’ , ì²˜ìŒ ìœ„ì¹˜ xê°’ < ì´ë™ê²°ì • ìœ„ì¹˜ xê°’
 	{
 		if (searching_Piece->exist != 0)
 		{
@@ -346,11 +346,11 @@ void recurse_Bishop(Piece** board, Piece catchPiece, Piece* searching_Piece, Pie
 		int x2 = catchPiece.pos[1];
 		int y2 = catchPiece.pos[0];
 
-		board[y][x] = { name, {y,x}, catchPiece.exist };											// Ã³À½ À§Ä¡ ±¸Á¶Ã¼¸¦ ÀÌµ¿ÇÒ À§Ä¡¿¡ ´ëÀÔ.
+		board[y][x] = { name, {y,x}, catchPiece.exist };											// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ë¥¼ ì´ë™í•  ìœ„ì¹˜ì— ëŒ€ì….
 		//gotoxy(x, y);
 		//printf("%c", catchPiece.name);
 
-		board[y2][x2] = { '-', {y2, x2}, 0 };									// Ã³À½ À§Ä¡ ±¸Á¶Ã¼ °ªµéÀ» ÀüºÎ ÃÊ±âÈ­.
+		board[y2][x2] = { '-', {y2, x2}, 0 };									// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ ê°’ë“¤ì„ ì „ë¶€ ì´ˆê¸°í™”.
 		//gotoxy(x2, y2);
 		//printf("%c", board[y2][x2].name);
 
@@ -358,7 +358,7 @@ void recurse_Bishop(Piece** board, Piece catchPiece, Piece* searching_Piece, Pie
 		pieceDraw(board, x2, y2);
 		printPosition(x2, y2);
 
-		*p_success = 1;														// success °ªÀ» 1·Î ¹Ù²Ù±â(= ¼º°ø)
+		*p_success = 1;														// success ê°’ì„ 1ë¡œ ë°”ê¾¸ê¸°(= ì„±ê³µ)
 
 		printGibofor_txtf(Gibo, whatturn, 'A', catchPiece.name, x2, y2, x, y, ' ');
 		printGibofor_console(whatturn, catchPiece.name, x2, y2, x, y, ' ');
@@ -391,9 +391,9 @@ int Knight_move(Piece** board, Piece* catchPiece, int turn, int* win,int whattur
 		case SUBMIT:
 			Piece catchPiece2 = board[y][x];
 			int whatname = catchPiece2.name;
-			int x1 = catchPiece->pos[1];			// Ã³À½ À§Ä¡
+			int x1 = catchPiece->pos[1];			// ì²˜ìŒ ìœ„ì¹˜
 			int y1 = catchPiece->pos[0];
-			int x2 = catchPiece2.pos[1];			// ÀÌµ¿µÉ À§Ä¡
+			int x2 = catchPiece2.pos[1];			// ì´ë™ë  ìœ„ì¹˜
 			int y2 = catchPiece2.pos[0];
 
 			// ((x1 + 2 == x2)&&(y1 + 1 == y2))||((x1 + 2 == x2)&&(y1 + 1 == y2))||((x1 + 2 == x2)&&(y1 + 1 == y2))||((x1 + 2 == x2)&&(y1 + 1 == y2))|
@@ -406,8 +406,8 @@ int Knight_move(Piece** board, Piece* catchPiece, int turn, int* win,int whattur
 				if (catchPiece2.exist == turn)
 					return 0;
 				{
-					board[y2][x2] = { 'N', {y2,x2}, catchPiece->exist };											// Ã³À½ À§Ä¡ ±¸Á¶Ã¼¸¦ ÀÌµ¿ÇÒ À§Ä¡¿¡ ´ëÀÔ.
-					board[y1][x1] = { '-', {y1, x1}, 0 };									// Ã³À½ À§Ä¡ ±¸Á¶Ã¼ °ªµéÀ» ÀüºÎ ÃÊ±âÈ­.
+					board[y2][x2] = { 'N', {y2,x2}, catchPiece->exist };											// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ë¥¼ ì´ë™í•  ìœ„ì¹˜ì— ëŒ€ì….
+					board[y1][x1] = { '-', {y1, x1}, 0 };									// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ ê°’ë“¤ì„ ì „ë¶€ ì´ˆê¸°í™”.
 
 					pieceDraw(board, x1, y1);
 					pieceDraw(board, x2, y2);
@@ -430,7 +430,7 @@ int Knight_move(Piece** board, Piece* catchPiece, int turn, int* win,int whattur
 }
 
 
-int Queen_move(Piece** board, Piece* catchPiece, int turn, char name, int* win, int whatturn, char (*Gibo)[7])						// ¿òÁ÷ÀÓ ¼º°øÇß´Ù¸é return 1;		¿òÁ÷ÀÓ ½ÇÆĞÇß´Ù¸é return 0;
+int Queen_move(Piece** board, Piece* catchPiece, int turn, char name, int* win, int whatturn, char (*Gibo)[7])						// ì›€ì§ì„ ì„±ê³µí–ˆë‹¤ë©´ return 1;		ì›€ì§ì„ ì‹¤íŒ¨í–ˆë‹¤ë©´ return 0;
 {
 	gotoxy(0, 8); setColor(white, black);
 	printf("From : %d,%d\n", catchPiece->pos[0], catchPiece->pos[1]); printf("To :                ");
@@ -454,9 +454,9 @@ int Queen_move(Piece** board, Piece* catchPiece, int turn, char name, int* win, 
 		case SUBMIT:
 			Piece catchPiece2 = board[y][x];
 			int whatname = catchPiece2.name;
-			if ((catchPiece->pos[0] == catchPiece2.pos[0]) && (catchPiece->pos[1] == catchPiece2.pos[1]))				// Á¦ÀÚ¸®¸¦ ¼±ÅÃÇß´Ù¸é 
+			if ((catchPiece->pos[0] == catchPiece2.pos[0]) && (catchPiece->pos[1] == catchPiece2.pos[1]))				// ì œìë¦¬ë¥¼ ì„ íƒí–ˆë‹¤ë©´ 
 				return 0;	 
-			else if (((catchPiece->pos[0] == catchPiece2.pos[0]) || (catchPiece->pos[1] == catchPiece2.pos[1])) && (catchPiece2.exist != turn))	//¼±ÅÃÇÑ °÷ÀÌ ¼¼·ÎÁÙ, °¡·ÎÁÙ »ó¿¡ Á¸ÀçÇÏ°í °°ÀºÁ¾·ùÀÇ ¸»ÀÌ ¾Æ´Ò °æ¿ì
+			else if (((catchPiece->pos[0] == catchPiece2.pos[0]) || (catchPiece->pos[1] == catchPiece2.pos[1])) && (catchPiece2.exist != turn))	//ì„ íƒí•œ ê³³ì´ ì„¸ë¡œì¤„, ê°€ë¡œì¤„ ìƒì— ì¡´ì¬í•˜ê³  ê°™ì€ì¢…ë¥˜ì˜ ë§ì´ ì•„ë‹ ê²½ìš°
 			{
 				int success = 0;
 				recurse_Rook(board, *catchPiece, &catchPiece2, catchPiece2, &success, name, whatturn, Gibo);
@@ -468,7 +468,7 @@ int Queen_move(Piece** board, Piece* catchPiece, int turn, char name, int* win, 
 				}
 			}
 			else if (((((catchPiece2.pos[1] + catchPiece2.pos[0]) == (catchPiece->pos[1] + catchPiece->pos[0]))) || ((catchPiece->pos[0] - catchPiece->pos[1]) == (catchPiece2.pos[0] - catchPiece2.pos[1]))) && (catchPiece2.exist != turn))
-				//¼±ÅÃÇÑ °÷ÀÌ ´ë°¢¼± »ó¿¡ Á¸ÀçÇÏ°í °°ÀºÁ¾·ùÀÇ ¸»ÀÌ ¾Æ´Ò °æ¿ì
+				//ì„ íƒí•œ ê³³ì´ ëŒ€ê°ì„  ìƒì— ì¡´ì¬í•˜ê³  ê°™ì€ì¢…ë¥˜ì˜ ë§ì´ ì•„ë‹ ê²½ìš°
 			{
 				int success = 0;
 				recurse_Bishop(board, *catchPiece, &catchPiece2, catchPiece2, &success, name, whatturn, Gibo);
@@ -510,22 +510,22 @@ int King_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 		case SUBMIT:
 			Piece catchPiece2 = board[y][x];
 			int whatname = catchPiece2.name;
-			int x1 = catchPiece->pos[1];			// Ã³À½ À§Ä¡
+			int x1 = catchPiece->pos[1];			// ì²˜ìŒ ìœ„ì¹˜
 			int y1 = catchPiece->pos[0];
-			int x2 = catchPiece2.pos[1];			// ÀÌµ¿µÉ À§Ä¡
+			int x2 = catchPiece2.pos[1];			// ì´ë™ë  ìœ„ì¹˜
 			int y2 = catchPiece2.pos[0];
 
 			// ((x1 + 2 == x2)&&(y1 + 1 == y2))||((x1 + 2 == x2)&&(y1 + 1 == y2))||((x1 + 2 == x2)&&(y1 + 1 == y2))||((x1 + 2 == x2)&&(y1 + 1 == y2))|
-			if ((catchPiece->pos[0] == catchPiece2.pos[0]) && (catchPiece->pos[1] == catchPiece2.pos[1]))				// Á¦ÀÚ¸®¸¦ ¼±ÅÃÇß´Ù¸é
-				return 0;												// ¿òÁ÷ÀÌÁö ¾Ê°Ú´Ù´Â ÀÇ¹Ì·Î ¹Ş¾ÆµéÀÌ°í, 0 ¸®ÅÏ.(= ¿òÁ÷ÀÓ ±¸Çö ½ÇÆĞÇß´Ù)
+			if ((catchPiece->pos[0] == catchPiece2.pos[0]) && (catchPiece->pos[1] == catchPiece2.pos[1]))				// ì œìë¦¬ë¥¼ ì„ íƒí–ˆë‹¤ë©´
+				return 0;												// ì›€ì§ì´ì§€ ì•Šê² ë‹¤ëŠ” ì˜ë¯¸ë¡œ ë°›ì•„ë“¤ì´ê³ , 0 ë¦¬í„´.(= ì›€ì§ì„ êµ¬í˜„ ì‹¤íŒ¨í–ˆë‹¤)
 
 			else if (((x1 - 1) <= x2) && (x1 + 1 >= x2) && ((y1 - 1) <= y2) && ((y1 + 1) >= y2))
 			{
 				if (catchPiece2.exist == turn)
 					return 0;
 
-				board[y2][x2] = { 'K', {y2,x2}, catchPiece->exist, 0 };											// Ã³À½ À§Ä¡ ±¸Á¶Ã¼¸¦ ÀÌµ¿ÇÒ À§Ä¡¿¡ ´ëÀÔ.
-				board[y1][x1] = { '-', {y1, x1}, 0 };									// Ã³À½ À§Ä¡ ±¸Á¶Ã¼ °ªµéÀ» ÀüºÎ ÃÊ±âÈ­.
+				board[y2][x2] = { 'K', {y2,x2}, catchPiece->exist, 0 };											// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ë¥¼ ì´ë™í•  ìœ„ì¹˜ì— ëŒ€ì….
+				board[y1][x1] = { '-', {y1, x1}, 0 };									// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ ê°’ë“¤ì„ ì „ë¶€ ì´ˆê¸°í™”.
 
 				pieceDraw(board, x1, y1);
 				pieceDraw(board, x2, y2);
@@ -539,12 +539,12 @@ int King_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 
 				return 1;
 			}
-			else if (((x1 - 2) == x2) && (y1 == y2))	//	else if(((((x1 -2) == x2)||((x1 +2) == x2)))&&(y1 == y2))		// Ä³½½¸µ, ÁÂ·Î ÀÌµ¿½Ã
+			else if (((x1 - 2) == x2) && (y1 == y2))	//	else if(((((x1 -2) == x2)||((x1 +2) == x2)))&&(y1 == y2))		// ìºìŠ¬ë§, ì¢Œë¡œ ì´ë™ì‹œ
 			{
 
-				if (turn == 1)															// White ÆÀÀÏ ¶§
+				if (turn == 1)															// White íŒ€ì¼ ë•Œ
 				{
-					if (board[7][1].exist || board[7][2].exist || board[7][3].exist)	// »çÀÌ¿¡ ¸»ÀÌ Á¸ÀçÇÏ´Â °æ¿ì
+					if (board[7][1].exist || board[7][2].exist || board[7][3].exist)	// ì‚¬ì´ì— ë§ì´ ì¡´ì¬í•˜ëŠ” ê²½ìš°
 						return 0;
 
 					if ((board[7][0].castling && catchPiece->castling))
@@ -554,7 +554,7 @@ int King_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 						board[y1][x1] = { '-', {y1, x1}, 0 };
 						board[7][0] = { '-', {7, 0}, 0 };
 
-						//gotoxy(x2, y2);													//name º¯È¯
+						//gotoxy(x2, y2);													//name ë³€í™˜
 						//setColor(white, brown);
 						//printf("%c", catchPiece->name);
 						//gotoxy(0, 7);
@@ -582,9 +582,9 @@ int King_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 						return 1;
 					}
 				}
-				else if (turn == -1) //Black ÆÀÀÏ ¶§
+				else if (turn == -1) //Black íŒ€ì¼ ë•Œ
 				{
-					if (board[0][1].exist || board[0][2].exist || board[0][3].exist)	// »çÀÌ¿¡ ¸»ÀÌ Á¸ÀçÇÏ´Â °æ¿ì
+					if (board[0][1].exist || board[0][2].exist || board[0][3].exist)	// ì‚¬ì´ì— ë§ì´ ì¡´ì¬í•˜ëŠ” ê²½ìš°
 						return 0;
 
 					if ((board[0][0].castling && catchPiece->castling))
@@ -595,7 +595,7 @@ int King_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 						board[0][0] = { '-', {0, 0}, 0 };
 
 
-						//gotoxy(x2, y2);													//name º¯È¯
+						//gotoxy(x2, y2);													//name ë³€í™˜
 						//setColor(black, green);
 						//printf("%c", catchPiece->name);
 						//gotoxy(0, 0);
@@ -622,11 +622,11 @@ int King_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 				}
 			}
 
-			else if (((x1 + 2) == x2) && (y1 == y2))	//	else if(((((x1 -2) == x2)||((x1 +2) == x2)))&&(y1 == y2))		// Ä³½½¸µ, ¿ì·Î ÀÌµ¿½Ã
+			else if (((x1 + 2) == x2) && (y1 == y2))	//	else if(((((x1 -2) == x2)||((x1 +2) == x2)))&&(y1 == y2))		// ìºìŠ¬ë§, ìš°ë¡œ ì´ë™ì‹œ
 			{
-				if (turn == 1)															// White ÆÀÀÏ ¶§
+				if (turn == 1)															// White íŒ€ì¼ ë•Œ
 				{
-					if (board[7][5].exist || board[7][6].exist)							// »çÀÌ¿¡ ¸»ÀÌ Á¸ÀçÇÏ´Â °æ¿ì
+					if (board[7][5].exist || board[7][6].exist)							// ì‚¬ì´ì— ë§ì´ ì¡´ì¬í•˜ëŠ” ê²½ìš°
 						return 0;
 
 					if ((board[7][7].castling && catchPiece->castling))
@@ -636,7 +636,7 @@ int King_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 						board[y1][x1] = { '-', {y1, x1}, 0 };
 						board[7][7] = { '-', {7, 7}, 0 };
 
-						//gotoxy(x2, y2);													//name º¯È¯
+						//gotoxy(x2, y2);													//name ë³€í™˜
 						//setColor(white, brown);
 						//printf("%c", board[y2][x2].name);
 						//gotoxy(x1, y1);
@@ -663,7 +663,7 @@ int King_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 				}
 				else if (turn == -1)
 				{
-					if (board[0][5].exist || board[0][6].exist)							// »çÀÌ¿¡ ¸»ÀÌ Á¸ÀçÇÏ´Â °æ¿ì
+					if (board[0][5].exist || board[0][6].exist)							// ì‚¬ì´ì— ë§ì´ ì¡´ì¬í•˜ëŠ” ê²½ìš°
 						return 0;
 
 					if ((board[0][7].castling && catchPiece->castling))
@@ -673,7 +673,7 @@ int King_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 						board[y1][x1] = { '-', {y1, x1}, 0 };
 						board[0][7] = { '-', {0, 7}, 0 };
 
-						//gotoxy(x2, y2);													//name º¯È¯
+						//gotoxy(x2, y2);													//name ë³€í™˜
 						//setColor(black, green);
 						//printf("%c", board[y2][x2].name);
 						//gotoxy(x1, y1);
@@ -732,24 +732,24 @@ int Pawn_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 		case SUBMIT:
 			Piece catchPiece2 = board[y][x];
 			int whatname = catchPiece2.name;
-			int x1 = catchPiece->pos[1];			//Ã³À½ À§Ä¡
+			int x1 = catchPiece->pos[1];			//ì²˜ìŒ ìœ„ì¹˜
 			int y1 = catchPiece->pos[0];
-			int x2 = catchPiece2.pos[1];			//ÀÌµ¿µÉ À§Ä¡
+			int x2 = catchPiece2.pos[1];			//ì´ë™ë  ìœ„ì¹˜
 			int y2 = catchPiece2.pos[0];
 
 			if (turn == 1)
 			{
-				if ((catchPiece->pos[0] == catchPiece2.pos[0]) && (catchPiece->pos[1] == catchPiece2.pos[1]))				// Á¦ÀÚ¸®¸¦ ¼±ÅÃÇß´Ù¸é
+				if ((catchPiece->pos[0] == catchPiece2.pos[0]) && (catchPiece->pos[1] == catchPiece2.pos[1]))				// ì œìë¦¬ë¥¼ ì„ íƒí–ˆë‹¤ë©´
 				{
-					return 0;												// ¿òÁ÷ÀÌÁö ¾Ê°Ú´Ù´Â ÀÇ¹Ì·Î ¹Ş¾ÆµéÀÌ°í, 0 ¸®ÅÏ.(= ¿òÁ÷ÀÓ ±¸Çö ½ÇÆĞÇß´Ù)
+					return 0;												// ì›€ì§ì´ì§€ ì•Šê² ë‹¤ëŠ” ì˜ë¯¸ë¡œ ë°›ì•„ë“¤ì´ê³ , 0 ë¦¬í„´.(= ì›€ì§ì„ êµ¬í˜„ ì‹¤íŒ¨í–ˆë‹¤)
 				}
 
 				else if ((y2 == (y1 - 1)) && (x1 == x2))
 				{
 					if (board[y1 - 1][x1].exist == 0)
 					{
-						board[y2][x2] = { 'P', {y2,x2}, catchPiece->exist };									// Ã³À½ À§Ä¡ ±¸Á¶Ã¼¸¦ ÀÌµ¿ÇÒ À§Ä¡¿¡ ´ëÀÔ.
-						board[y1][x1] = { '-', {y1, x1}, 0 };									// Ã³À½ À§Ä¡ ±¸Á¶Ã¼ °ªµéÀ» ÀüºÎ ÃÊ±âÈ­.
+						board[y2][x2] = { 'P', {y2,x2}, catchPiece->exist };									// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ë¥¼ ì´ë™í•  ìœ„ì¹˜ì— ëŒ€ì….
+						board[y1][x1] = { '-', {y1, x1}, 0 };									// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ ê°’ë“¤ì„ ì „ë¶€ ì´ˆê¸°í™”.
 
 						pieceDraw(board, x1, y1);
 						pieceDraw(board, x2, y2);
@@ -758,7 +758,7 @@ int Pawn_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 						printGibofor_txtf(Gibo, whatturn, 'A', 'P', x1, y1, x2, y2, ' ');
 						printGibofor_console(whatturn, 'P', x1, y1, x2, y2, ' ');
 
-						if (catchPiece2.pos[0] == 0)											// ÇÁ·Î¸ğ¼Ç
+						if (catchPiece2.pos[0] == 0)											// í”„ë¡œëª¨ì…˜
 						{
 							Gibo[whatturn][0] = 'B';
 							promotion(board, catchPiece2, Gibo, whatturn);
@@ -776,10 +776,10 @@ int Pawn_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 
 						if ((board[y1 - 1][x1].exist == 0) && (board[y1 - 2][x1].exist == 0))
 						{
-							board[y2][x2] = { 'P', {y2,x2}, catchPiece->exist };											// Ã³À½ À§Ä¡ ±¸Á¶Ã¼¸¦ ÀÌµ¿ÇÒ À§Ä¡¿¡ ´ëÀÔ.
-							board[y2 + 1][x2].en_passant = 1;							// ¾ÓÆÄ»ó Á¶°Ç ¸¸µé±â
+							board[y2][x2] = { 'P', {y2,x2}, catchPiece->exist };											// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ë¥¼ ì´ë™í•  ìœ„ì¹˜ì— ëŒ€ì….
+							board[y2 + 1][x2].en_passant = 1;							// ì•™íŒŒìƒ ì¡°ê±´ ë§Œë“¤ê¸°
 
-							board[y1][x1] = { '-', {y1, x1}, 0 };									// Ã³À½ À§Ä¡ ±¸Á¶Ã¼ °ªµéÀ» ÀüºÎ ÃÊ±âÈ­.
+							board[y1][x1] = { '-', {y1, x1}, 0 };									// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ ê°’ë“¤ì„ ì „ë¶€ ì´ˆê¸°í™”.
 
 							pieceDraw(board, x1, y1);
 							pieceDraw(board, x2, y2);
@@ -798,15 +798,15 @@ int Pawn_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 				{
 					if (board[y2][x2].en_passant == -1)
 					{
-						board[y2][x2] = { 'P', {y2,x2}, catchPiece->exist };											// Ã³À½ À§Ä¡ ±¸Á¶Ã¼¸¦ ÀÌµ¿ÇÒ À§Ä¡¿¡ ´ëÀÔ.
+						board[y2][x2] = { 'P', {y2,x2}, catchPiece->exist };											// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ë¥¼ ì´ë™í•  ìœ„ì¹˜ì— ëŒ€ì….
 						//gotoxy(x2, y2);
 						//printf("%c", catchPiece->name);
 
-						board[y1][x1] = { '-', {y1, x1}, 0 };									// Ã³À½ À§Ä¡ ±¸Á¶Ã¼ °ªµéÀ» ÀüºÎ ÃÊ±âÈ­.
+						board[y1][x1] = { '-', {y1, x1}, 0 };									// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ ê°’ë“¤ì„ ì „ë¶€ ì´ˆê¸°í™”.
 						//gotoxy(x1, y1);
 						//printf("-");
 
-						board[y2 + 1][x2] = { '-', {y2 + 1, x2}, 0 };									// Ã³À½ À§Ä¡ ±¸Á¶Ã¼ °ªµéÀ» ÀüºÎ ÃÊ±âÈ­.
+						board[y2 + 1][x2] = { '-', {y2 + 1, x2}, 0 };									// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ ê°’ë“¤ì„ ì „ë¶€ ì´ˆê¸°í™”.
 						//gotoxy(x2, y2 + 1);
 						//printf("-");
 
@@ -818,7 +818,7 @@ int Pawn_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 						printGibofor_txtf(Gibo, whatturn, 'A', 'P', x1, y1, x2, y2, ' ');
 						printGibofor_console(whatturn, 'P', x1, y1, x2, y2, ' ');
 
-						if (catchPiece2.pos[0] == 0)											// ÇÁ·Î¸ğ¼Ç
+						if (catchPiece2.pos[0] == 0)											// í”„ë¡œëª¨ì…˜
 						{
 							Gibo[whatturn][0] = 'B';
 							promotion(board, catchPiece2, Gibo, whatturn);
@@ -831,8 +831,8 @@ int Pawn_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 
 					if (board[y2][x2].exist == -1)
 					{
-						board[y2][x2] = { 'P', {y2,x2}, catchPiece->exist };											// Ã³À½ À§Ä¡ ±¸Á¶Ã¼¸¦ ÀÌµ¿ÇÒ À§Ä¡¿¡ ´ëÀÔ.
-						board[y1][x1] = { '-', {y1, x1}, 0 };									// Ã³À½ À§Ä¡ ±¸Á¶Ã¼ °ªµéÀ» ÀüºÎ ÃÊ±âÈ­.
+						board[y2][x2] = { 'P', {y2,x2}, catchPiece->exist };											// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ë¥¼ ì´ë™í•  ìœ„ì¹˜ì— ëŒ€ì….
+						board[y1][x1] = { '-', {y1, x1}, 0 };									// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ ê°’ë“¤ì„ ì „ë¶€ ì´ˆê¸°í™”.
 
 						pieceDraw(board, x1, y1);
 						pieceDraw(board, x2, y2);
@@ -843,7 +843,7 @@ int Pawn_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 
 						if (whatname == 'K')
 							*win = turn;
-						else if (catchPiece2.pos[0] == 0)										// ÇÁ·Î¸ğ¼Ç
+						else if (catchPiece2.pos[0] == 0)										// í”„ë¡œëª¨ì…˜
 						{
 							Gibo[whatturn][0] = 'B';
 							promotion(board, catchPiece2, Gibo, whatturn);
@@ -862,8 +862,8 @@ int Pawn_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 				{
 					if (board[y1 + 1][x1].exist == 0)
 					{
-						board[y2][x2] = { 'P', {y2,x2}, catchPiece->exist };									// Ã³À½ À§Ä¡ ±¸Á¶Ã¼¸¦ ÀÌµ¿ÇÒ À§Ä¡¿¡ ´ëÀÔ.
-						board[y1][x1] = { '-', {y1, x1}, 0 };									// Ã³À½ À§Ä¡ ±¸Á¶Ã¼ °ªµéÀ» ÀüºÎ ÃÊ±âÈ­.
+						board[y2][x2] = { 'P', {y2,x2}, catchPiece->exist };									// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ë¥¼ ì´ë™í•  ìœ„ì¹˜ì— ëŒ€ì….
+						board[y1][x1] = { '-', {y1, x1}, 0 };									// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ ê°’ë“¤ì„ ì „ë¶€ ì´ˆê¸°í™”.
 
 						pieceDraw(board, x1, y1);
 						pieceDraw(board, x2, y2);
@@ -872,7 +872,7 @@ int Pawn_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 						printGibofor_txtf(Gibo, whatturn, 'A', 'P', x1, y1, x2, y2, ' ');
 						printGibofor_console(whatturn, 'P', x1, y1, x2, y2, ' ');
 
-						if (catchPiece2.pos[0] == 7)											//ÇÁ·Î¸ğ¼Ç
+						if (catchPiece2.pos[0] == 7)											//í”„ë¡œëª¨ì…˜
 						{
 							Gibo[whatturn][0] = 'B';
 							promotion(board, catchPiece2, Gibo, whatturn);
@@ -889,10 +889,10 @@ int Pawn_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 					{
 						if ((board[y1 + 1][x1].exist == 0) && (board[y1 + 2][x1].exist == 0))
 						{
-							board[y2][x2] = { 'P', {y2,x2}, catchPiece->exist };											// Ã³À½ À§Ä¡ ±¸Á¶Ã¼¸¦ ÀÌµ¿ÇÒ À§Ä¡¿¡ ´ëÀÔ.
-							board[y2 - 1][x2].en_passant = -1;							// ¾ÓÆÄ»ó Á¶°Ç ¸¸µé±â
+							board[y2][x2] = { 'P', {y2,x2}, catchPiece->exist };											// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ë¥¼ ì´ë™í•  ìœ„ì¹˜ì— ëŒ€ì….
+							board[y2 - 1][x2].en_passant = -1;							// ì•™íŒŒìƒ ì¡°ê±´ ë§Œë“¤ê¸°
 
-							board[y1][x1] = { '-', {y1, x1}, 0 };									// Ã³À½ À§Ä¡ ±¸Á¶Ã¼ °ªµéÀ» ÀüºÎ ÃÊ±âÈ­.
+							board[y1][x1] = { '-', {y1, x1}, 0 };									// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ ê°’ë“¤ì„ ì „ë¶€ ì´ˆê¸°í™”.
 
 							pieceDraw(board, x1, y1);
 							pieceDraw(board, x2, y2);
@@ -912,15 +912,15 @@ int Pawn_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 
 					if (board[y2][x2].en_passant == 1)
 					{
-						board[y2][x2] = { 'P', {y2,x2}, catchPiece->exist };											// Ã³À½ À§Ä¡ ±¸Á¶Ã¼¸¦ ÀÌµ¿ÇÒ À§Ä¡¿¡ ´ëÀÔ.
+						board[y2][x2] = { 'P', {y2,x2}, catchPiece->exist };											// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ë¥¼ ì´ë™í•  ìœ„ì¹˜ì— ëŒ€ì….
 						//gotoxy(x2, y2);
 						//printf("%c", catchPiece->name);
 
-						board[y1][x1] = { '-', {y1, x1}, 0 };									// Ã³À½ À§Ä¡ ±¸Á¶Ã¼ °ªµéÀ» ÀüºÎ ÃÊ±âÈ­.
+						board[y1][x1] = { '-', {y1, x1}, 0 };									// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ ê°’ë“¤ì„ ì „ë¶€ ì´ˆê¸°í™”.
 						//gotoxy(x1, y1);
 						//printf("%c", catchPiece->name);
 
-						board[y2 - 1][x2] = { '-', {y2 - 1, x2}, 0 };									// Ã³À½ À§Ä¡ ±¸Á¶Ã¼ °ªµéÀ» ÀüºÎ ÃÊ±âÈ­.
+						board[y2 - 1][x2] = { '-', {y2 - 1, x2}, 0 };									// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ ê°’ë“¤ì„ ì „ë¶€ ì´ˆê¸°í™”.
 						//gotoxy(x2, y2 - 1);
 						//printf("%c", catchPiece->name);
 
@@ -936,8 +936,8 @@ int Pawn_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 
 					if (board[y2][x2].exist == 1)
 					{
-						board[y2][x2] = { 'P', {y2,x2}, catchPiece->exist };											// Ã³À½ À§Ä¡ ±¸Á¶Ã¼¸¦ ÀÌµ¿ÇÒ À§Ä¡¿¡ ´ëÀÔ.
-						board[y1][x1] = { '-', {y1, x1}, 0 };									// Ã³À½ À§Ä¡ ±¸Á¶Ã¼ °ªµéÀ» ÀüºÎ ÃÊ±âÈ­.
+						board[y2][x2] = { 'P', {y2,x2}, catchPiece->exist };											// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ë¥¼ ì´ë™í•  ìœ„ì¹˜ì— ëŒ€ì….
+						board[y1][x1] = { '-', {y1, x1}, 0 };									// ì²˜ìŒ ìœ„ì¹˜ êµ¬ì¡°ì²´ ê°’ë“¤ì„ ì „ë¶€ ì´ˆê¸°í™”.
 
 						pieceDraw(board, x1, y1);
 						pieceDraw(board, x2, y2);
@@ -948,7 +948,7 @@ int Pawn_move(Piece** board, Piece* catchPiece, int turn, int* win, int whatturn
 
 						if (whatname == 'K')
 							*win = turn;
-						else if (catchPiece2.pos[0] == 7)													//ÇÁ·Î¸ğ¼Ç
+						else if (catchPiece2.pos[0] == 7)													//í”„ë¡œëª¨ì…˜
 						{
 							Gibo[whatturn][0] = 'B';
 							promotion(board, catchPiece2, Gibo, whatturn);

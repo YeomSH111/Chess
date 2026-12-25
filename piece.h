@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include <string.h>
 #include "util.h"
 
@@ -16,7 +16,7 @@ typedef struct {
 
 
 //ksy
-Piece** pieceInit(); //�⹰ �ʱ�ȭ
+Piece** pieceInit(); //기물 초기화
 void SetPieceColor(Piece piece);
 void userPos(int* x, int* y, Piece** board, int direction, int color);
 void pieceDraw(Piece** board, int x, int y);
