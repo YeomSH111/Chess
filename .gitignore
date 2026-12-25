@@ -1,0 +1,6 @@
+# Visual Studio 빌드 결과물과 개인 설정
+.vs/
+Debug/
+Release/
+x64/
+*.user
