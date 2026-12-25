@@ -2,7 +2,7 @@
 
 Windows 콘솔에서 두 사람이 번갈아 두는 체스다. 캐슬링, 앙파상, 프로모션을 지원하고, 끝난 게임의 기보를 저장해 한 수씩 복기하거나 원하는 시점부터 이어서 둘 수 있게 했다.
 
-2022년 2학기 고급프로그래밍및설계 3인 팀 프로젝트 (C++). 코드는 당시 그대로이며, README는 2026년 12월에 정리했다. [팀 저장소](https://github.com/C-team10/Chess)를 fork했다.
+2022년 2학기 고급프로그래밍및설계 3인 팀 프로젝트 (C++). 코드는 당시 그대로, 2026년 12월에 README 작성 및 한글 인코딩 UTF-8로 통일. [팀 저장소](https://github.com/C-team10/Chess)를 fork했다.
 
 ![게임 화면](images/play.png)
 
@@ -47,7 +47,24 @@ B P 2 1 3 0 Q   → 폰이 (2,1)에서 (3,0)으로 이동하고 퀸으로 프로
 
 ## 실행 방법
 
-Windows에서 Visual Studio로 `chess.sln`을 열어 실행한다. 기보를 저장하는 `chessmemo` 폴더가 실행 위치에 있어야 한다.
+Windows에서만 실행된다.
+
+**Visual Studio 2022** (C++를 사용한 데스크톱 개발 설치)
+
+`chess.sln`을 열고 `Ctrl+F5`를 누른다.
+
+**g++ (MinGW-w64)**
+
+```bash
+git clone https://github.com/YeomSH111/Chess
+cd Chess
+g++ -static "-fexec-charset=cp949" -o chess.exe chess.cpp Gibo.cpp main.cpp piece.cpp util.cpp
+.\chess.exe
+```
+
+기보를 저장하는 `chessmemo` 폴더가 실행 위치에 있어야 한다.
+
+### 조작 방법
 
 | 동작 | 키 |
 |---|---|
